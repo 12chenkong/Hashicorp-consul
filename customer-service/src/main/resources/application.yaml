@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: customer-service
+  config:
+    import: optional:consul:localhost:8500
+
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        health-check-interval: 10s
+        health-check-path: /actuator/health
+        hostname: ${spring.cloud.client.ip-address}
+        prefer-ip-address: true
+        tags:
+            - microservice:customer-service
+            - version:1.0.0
+server:
+  port: 9999
